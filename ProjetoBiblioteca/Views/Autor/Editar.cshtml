@@ -1,0 +1,27 @@
+﻿@model ProjetoBiblioteca.Models.Autor
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Editar Autor";
+}
+
+<h2>Editar Autor</h2>
+
+<form asp-action="Editar" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="id" />
+
+    <div class="form-group">
+        <label>Nome</label>
+        <input asp-for="nome" class="form-control" required />
+        @Html.ValidationMessageFor(m => m.nome)
+    </div>
+
+    <div class="form-actions">
+        <a asp-action="Index" class="btn btn-light">Cancelar</a>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+    </div>
+</form>
+
+<style>
+
+</style>

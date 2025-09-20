@@ -1,0 +1,131 @@
+﻿@model ProjetoBiblioteca.Models.Livros
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Novo Livro";
+}
+
+<div class="form-container">
+    <h2>Novo Livro</h2>
+    <form asp-action="Criar" method="post">
+        @Html.AntiForgeryToken()
+
+        <div><label>Título</label><input asp-for="Titulo" required /></div>
+
+        <div>
+            <label>Autor</label>
+            <select asp-for="AutorId" asp-items="ViewBag.Autores">
+                <option value="">(Selecione)</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Editora</label>
+            <select asp-for="EditoraId" asp-items="ViewBag.Editoras">
+                <option value="">(Selecione)</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Gênero</label>
+            <select asp-for="GeneroId" asp-items="ViewBag.Generos">
+                <option value="">(Selecione)</option>
+            </select>
+        </div>
+
+        <div><label>Ano</label><input asp-for="Ano" type="number" /></div>
+        <div><label>ISBN</label><input asp-for="Isbn" /></div>
+        <div><label>Quantidade total</label><input asp-for="QuantidadeTotal" type="number" min="1" value="1" required /></div>
+
+        <div class="form-actions">
+            <a asp-action="Index" class="btn btn-light">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+    </form>
+</div>
+
+
+<style>
+    /* Container central */
+    .form-container {
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 20px;
+        border: 1px solid #e6e6e6;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+        /* Título do formulário */
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* Campos do formulário */
+        .form-container form div {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .form-container label {
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-container input,
+        .form-container select {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font: inherit;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+            .form-container input:focus,
+            .form-container select:focus {
+                border-color: #3b82f6;
+                outline: none;
+                box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+            }
+
+        /* Botões centralizados */
+        .form-container a.btn,
+        .form-container button.btn-primary {
+            padding: 10px 16px;
+            border-radius: 4px;
+            font: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease-in-out, border-color 0.2s ease-in-out;
+        }
+
+        /* Container dos botões */
+        .form-container .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px; /* espaço entre os botões */
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+    /* Botão Cancelar */
+    .btn-light {
+        border: 1px solid #ccc;
+        background: #f4f4f4;
+        color: #333;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+
+        .btn-light:hover {
+            background: #e9e9e9;
+        }
+
+    }
+</style>

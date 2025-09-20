@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\3bmod\\Desktop\\ProjetoBiblioteca\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7EC2058D-CBD3-4A78-A90E-5353B899098A}|ProjetoBiblioteca\\ProjetoBiblioteca.csproj|c:\\users\\3bmod\\desktop\\projetobiblioteca\\projetobiblioteca\\views\\autor\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7EC2058D-CBD3-4A78-A90E-5353B899098A}|ProjetoBiblioteca\\ProjetoBiblioteca.csproj|solutionrelative:projetobiblioteca\\views\\autor\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7EC2058D-CBD3-4A78-A90E-5353B899098A}|ProjetoBiblioteca\\ProjetoBiblioteca.csproj|c:\\users\\3bmod\\desktop\\projetobiblioteca\\projetobiblioteca\\views\\autor\\criar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7EC2058D-CBD3-4A78-A90E-5353B899098A}|ProjetoBiblioteca\\ProjetoBiblioteca.csproj|solutionrelative:projetobiblioteca\\views\\autor\\criar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7EC2058D-CBD3-4A78-A90E-5353B899098A}|ProjetoBiblioteca\\ProjetoBiblioteca.csproj|c:\\users\\3bmod\\desktop\\projetobiblioteca\\projetobiblioteca\\views\\autor\\editar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7EC2058D-CBD3-4A78-A90E-5353B899098A}|ProjetoBiblioteca\\ProjetoBiblioteca.csproj|solutionrelative:projetobiblioteca\\views\\autor\\editar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\3bmod\\Desktop\\ProjetoBiblioteca\\ProjetoBiblioteca\\Views\\Autor\\Index.cshtml",
+              "RelativeDocumentMoniker": "ProjetoBiblioteca\\Views\\Autor\\Index.cshtml",
+              "ToolTip": "C:\\Users\\3bmod\\Desktop\\ProjetoBiblioteca\\ProjetoBiblioteca\\Views\\Autor\\Index.cshtml",
+              "RelativeToolTip": "ProjetoBiblioteca\\Views\\Autor\\Index.cshtml",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAYwJMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-20T00:06:25.088Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Editar.cshtml",
+              "DocumentMoniker": "C:\\Users\\3bmod\\Desktop\\ProjetoBiblioteca\\ProjetoBiblioteca\\Views\\Autor\\Editar.cshtml",
+              "RelativeDocumentMoniker": "ProjetoBiblioteca\\Views\\Autor\\Editar.cshtml",
+              "ToolTip": "C:\\Users\\3bmod\\Desktop\\ProjetoBiblioteca\\ProjetoBiblioteca\\Views\\Autor\\Editar.cshtml",
+              "RelativeToolTip": "ProjetoBiblioteca\\Views\\Autor\\Editar.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABoAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-20T00:06:24.394Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Criar.cshtml",
+              "DocumentMoniker": "C:\\Users\\3bmod\\Desktop\\ProjetoBiblioteca\\ProjetoBiblioteca\\Views\\Autor\\Criar.cshtml",
+              "RelativeDocumentMoniker": "ProjetoBiblioteca\\Views\\Autor\\Criar.cshtml",
+              "ToolTip": "C:\\Users\\3bmod\\Desktop\\ProjetoBiblioteca\\ProjetoBiblioteca\\Views\\Autor\\Criar.cshtml",
+              "RelativeToolTip": "ProjetoBiblioteca\\Views\\Autor\\Criar.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABgAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-20T00:06:23.606Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

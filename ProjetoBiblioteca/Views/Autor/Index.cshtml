@@ -1,0 +1,149 @@
+﻿@model IEnumerable<ProjetoBiblioteca.Models.Autor>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Autores";
+}
+
+<h2>Autores</h2>
+
+<p>
+    <a asp-action="Criar" class="btn btn-primary">+ Novo Autor</a>
+</p>
+
+@if (TempData["ok"] != null)
+{
+    <div class="alert alert-success">@TempData["ok"]</div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nome</th>            
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.id</td>
+                <td>@item.nome</td>                
+                <td>
+                    <a asp-action="Editar" asp-route-id="@item.id" class="btn btn-sm btn-warning">Editar</a>
+                    <form asp-action="Excluir" asp-route-id="@item.id" method="post" style="display:inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Excluir este autor?');">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<style>
+    /* Botão geral */
+    .btn {
+        display: inline-block;
+        padding: 6px 12px;
+        border: 1px solid #888;
+        border-radius: 4px;
+        background: #f4f4f4;
+        color: #000;
+        cursor: pointer;
+        font: inherit;
+        text-decoration: none;
+        transition: background 0.2s, border-color 0.2s;
+    }
+
+        .btn:hover {
+            background: #e9e9e9;
+        }
+
+    /* Botão principal + Novo Autor */
+    .btn-primary {
+        border-color: #3b82f6;
+        background: #3b82f6;
+        color: #fff;
+    }
+
+        .btn-primary:hover {
+            background: #e6f0ff;
+            color: #3b82f6;
+        }
+
+    /* Botão editar */
+    .btn-editar {
+        border-color: #3b82f6;
+    }
+
+        .btn-editar:hover {
+            background: #e6f0ff;
+        }
+
+    /* Botão excluir */
+    .btn-excluir {
+        border-color: #ef4444;
+    }
+
+        .btn-excluir:hover {
+            background: #ffeaea;
+        }
+
+    /* Mensagem de sucesso */
+    .alert-success {
+        background: #d1fae5;
+        border: 1px solid #10b981;
+        color: #065f46;
+        padding: 10px 16px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        width: fit-content;
+        text-align: center;
+    }
+
+    /* Tabela */
+    .table {
+        width: 80%;
+        border-collapse: collapse;
+        table-layout: auto;
+        background: #fff;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+        .table th, .table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e6e6e6;
+            white-space: nowrap;
+        }
+
+        .table thead th {
+            background: #f3f4f6;
+            font-weight: 600;
+            border-bottom: 2px solid #d0d0d0;
+            text-align: center;
+        }
+
+        .table tbody tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        .table td:last-child {
+            text-align: center;
+        }
+
+    /* Container de ações */
+    .acoes {
+        display: inline-flex;
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .acoes form {
+            margin: 0;
+        }
+</style>

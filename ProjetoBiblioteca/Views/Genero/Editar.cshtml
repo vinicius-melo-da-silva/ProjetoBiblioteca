@@ -1,0 +1,18 @@
+﻿@model ProjetoBiblioteca.Models.Genero
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Editar Gênero";
+}
+
+<h2>Editar Gênero</h2>
+
+<form asp-action="Editar" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="id" />
+    <div>
+        <label>Nome</label>
+        <input asp-for="nome" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-action="Index" class="btn btn-light">Cancelar</a>
+</form>

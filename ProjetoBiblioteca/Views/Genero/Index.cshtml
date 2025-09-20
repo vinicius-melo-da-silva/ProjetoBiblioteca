@@ -1,0 +1,46 @@
+﻿@model IEnumerable<ProjetoBiblioteca.Models.Genero>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Gêneros";
+}
+
+<h2>Gêneros</h2>
+
+@if (TempData["ok"] != null)
+{
+    <div class="ok">@TempData["ok"]</div>
+}
+
+<p><a asp-action="Criar" class="btn btn-primary">Novo Gênero</a></p>
+
+<table class="tbl">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nome</th>            
+            <th class="col-acoes">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var g in Model)
+        {
+            <tr>
+                <td>@g.id</td>
+                <td>@g.nome</td>                
+                <td>
+                    <div class="acoes">
+                        <form asp-action="Editar" method="get">
+                            <input type="hidden" name="id" value="@g.id" />
+                            <button type="submit" class="btn btn-editar">Editar</button>
+                        </form>
+                        <form asp-action="Excluir" method="post" onsubmit="return confirm('Excluir este gênero?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@g.id" />
+                            <button type="submit" class="btn btn-excluir">Excluir</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

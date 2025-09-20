@@ -1,0 +1,47 @@
+﻿@model IEnumerable<ProjetoBiblioteca.Models.Editora>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Editoras";
+}
+
+<h2>Editoras</h2>
+
+@if (TempData["ok"] != null)
+{
+    <div class="ok">@TempData["ok"]</div>
+}
+
+<p><a asp-action="Criar">Nova Editora</a></p>
+
+<table class="tbl">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nome</th>            
+            <th class="col-acoes">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.id</td>
+                <td>@e.nome</td>                
+                <td>
+                    <div class="acoes">
+                        <form asp-action="Editar" method="get">
+                            <input type="hidden" name="id" value="@e.id" />
+                            <button type="submit" class="btn btn-editar">Editar</button>
+                        </form>
+                        <form asp-action="Excluir" method="post" onsubmit="return confirm('Excluir esta editora?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@e.id" />
+                            <button type="submit" class="btn btn-excluir">Excluir</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

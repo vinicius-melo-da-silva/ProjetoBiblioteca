@@ -1,0 +1,194 @@
+﻿@model ProjetoBiblioteca.Models.Livros
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Editar Livro";
+}
+
+<div class="page-header">
+    <h2>Editar Livro</h2>
+</div>
+
+<div class="card">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="validation">
+            @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@e.ErrorMessage</div>
+            }
+        </div>
+    }
+
+    <form asp-action="Editar" method="post" class="form">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-grid">
+            <div class="field">
+                <label>Título</label>
+                <input asp-for="Titulo" class="input" required />
+            </div>
+
+            <div class="field">
+                <label>Autor</label>
+                <select asp-for="AutorId" asp-items="ViewBag.Autores" class="select">
+                    <option value="">(Selecione)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Editora</label>
+                <select asp-for="EditoraId" asp-items="ViewBag.Editoras" class="select">
+                    <option value="">(Selecione)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Gênero</label>
+                <select asp-for="GeneroId" asp-items="ViewBag.Generos" class="select">
+                    <option value="">(Selecione)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Ano</label>
+                <input asp-for="Ano" type="number" class="input" />
+            </div>
+
+            <div class="field">
+                <label>ISBN</label>
+                <input asp-for="Isbn" class="input" />
+            </div>
+
+            <div class="field">
+                <label>Quantidade total</label>
+                <input asp-for="QuantidadeTotal" type="number" min="1" class="input" required />
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="Index" class="btn btn-light">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+    </form>
+</div>
+
+<style>
+    /* Container central */
+    .card {
+        max-width: 700px;
+        margin: 20px auto; /* centraliza horizontalmente */
+        padding: 20px;
+        border: 1px solid #e6e6e6;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    /* Cabeçalho */
+    .page-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+        .page-header h2 {
+            font-weight: 600;
+        }
+
+    /* Mensagens de validação */
+    .validation {
+        background: #ffeaea;
+        border: 1px solid #ef4444;
+        color: #b91c1c;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        font-size: 0.95em;
+    }
+
+    /* Grid do formulário */
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+    }
+
+        .field label {
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+    .input,
+    .select {
+        padding: 8px 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font: inherit;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+        .input:focus,
+        .select:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+        }
+
+    /* Botões no mesmo estilo da tabela */
+    .form-actions {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center; /* centraliza horizontalmente */
+        gap: 10px; /* espaço entre os botões */
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 8px 16px;
+        border: 1px solid #888;
+        border-radius: 4px;
+        background: #f4f4f4;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 500;
+        transition: background 0.2s ease-in-out, border-color 0.2s ease-in-out;
+        text-align: center;
+        text-decoration: none; /* para links */
+    }
+
+        .btn:hover {
+            background: #e9e9e9;
+        }
+
+    /* Botão Cancelar */
+    .btn-light {
+        border-color: #888;
+        background: #f4f4f4;
+        color: #333;
+    }
+
+        .btn-light:hover {
+            background: #e9e9e9;
+        }
+
+    /* Botão Salvar */
+    .btn-primary {
+        border-color: #3b82f6;
+        background: #3b82f6;
+        color: #fff;
+    }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+    }
+</style>

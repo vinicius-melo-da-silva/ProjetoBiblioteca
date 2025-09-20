@@ -1,0 +1,19 @@
+﻿@model ProjetoBiblioteca.Models.Editora
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Nova Editora";
+}
+
+<h2>Nova Editora</h2>
+
+<form asp-action="Criar" method="post">
+    @Html.AntiForgeryToken()
+
+    <div>
+        <label>Nome</label>
+        <input asp-for="nome" required />
+    </div>
+
+    <button type="submit">Salvar</button>
+</form>
